@@ -21,18 +21,18 @@
 // Defines names for use in layer keycodes and the keymap
 enum layer_names {
     _QWERTY,
+    _BLANK,
+    _MOUSEARROWS,
     _NUMPAD,
-    _CURSORRGHT,
-    _CURSORLEFT,
-    _NUMBERS,
-    _EXTRARIGHT,
-    _PLOVER,
-    _STENO_TXBOLT,
+    _FKEYS,
+    _ENTHIUM,
+    _MOUSEARROWS2,
+    _NUMPAD2,
     // These are the same plover/txbolt layers
     // with the letters moved to the top two rows
     // and the number bar pushed down to the third row.
-    _PLOVER2,
-    _STENO_TXBOLT2
+    _FKEYS2,
+    _BLANK2
 };
 
 // Defines the keycodes used by our macros in process_record_user
@@ -40,8 +40,8 @@ enum custom_keycodes {
     QWERTY = SAFE_RANGE,
     NUMPAD,
     // These three wiil work as RAISE, LOWER  and ADJUST in the original PLANCK
-    CURSORRGHT = LT(_CURSORRGHT,KC_SPC),
-    CURSORLEFT = LT(_CURSORLEFT,KC_SPC),
+    LTENTER = LT(_MOUSEARROWS,KC_SPC),
+    LTTAB = LT(_NUMPAD,KC_SPC),
     NUMBERS,
     PLOVER,
     STENO_TXBOLT,
@@ -176,7 +176,7 @@ without separate thumbcluster.
 [_NUMBERS] = LAYOUT_ortho_5x12( \
   _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______, \
   _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC, \
-  LT(_EXTRARIGHT,KC_TAB), KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9, KC_F10,  _______, \
+  LT(_ENTHIUM,KC_TAB), KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9, KC_F10,  _______, \
   _______, KC_F11,  KC_F12,  KC_LALT, KC_LSFT, KC_LALT, KC_RALT, KC_RSFT, KC_COMM, KC_DOT,  KC_SLSH, _______, \
     	    		     _______,      _______,      _______,      _______, _______, _______,  _______, _______, _______, _______           \
 ),
@@ -199,7 +199,7 @@ without separate thumbcluster.
   _______, _______, _______, _______, _______, 	_______,       _______, _______, _______,      _______,      _______, _______, \
   _______, KC_BRK,  PLOVER2,  PLOVER,  STENO_TXBOLT, STENO_TXBOLT2, KC_GRV,  KC_EQL,  KC_LPRN, KC_RPRN, KC_MINS, _______, \
   _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      XXXXXXX,       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_QUOT, _______, \
-  _______, XXXXXXX, XXXXXXX, TG(_NUMPAD), XXXXXXX,      XXXXXXX,       XXXXXXX, XXXXXXX, KC_LBRC, KC_RBRC, KC_BSLS, _______, \
+  _______, XXXXXXX, XXXXXXX, TG(_BLANK), XXXXXXX,      XXXXXXX,       XXXXXXX, XXXXXXX, KC_LBRC, KC_RBRC, KC_BSLS, _______, \
     	    		     _______,      _______,      _______,      _______, _______, _______,  _______, _______, _______, _______           \
 
 ),
@@ -224,7 +224,7 @@ Single hit:		       |      |Space ||Space |      |
 [_NUMPAD] =  LAYOUT_ortho_5x12( \
   _______, _______, _______, _______, _______, 	_______,       _______, _______, _______,      _______,      _______, _______, \
   KC_ESC,                 XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    KC_KP_SLASH, KC_7,    KC_8, KC_9, KC_KP_MINUS, KC_BSPC, \
-  LT(_EXTRARIGHT,KC_TAB), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    KC_PAST,     KC_4,    KC_5, KC_6, KC_KP_PLUS,  KC_PENT, \
+  LT(_ENTHIUM,KC_TAB), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    KC_PAST,     KC_4,    KC_5, KC_6, KC_KP_PLUS,  KC_PENT, \
   KC_LCTL,                XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    KC_COMM,     KC_1,    KC_2, KC_3, KC_DOT,      KC_RCTL, \
                KC_LGUI, KC_LALT, KC_LSFT, CURSORLEFT, KC_SPC,  KC_SPC,  CURSORRGHT,  KC_RSFT, KC_0, KC_DOT                      \
 ),
@@ -313,29 +313,29 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
      case NUMPAD:
       if (record->event.pressed) {
 	layer_invert(_QWERTY);
-	layer_invert(_NUMPAD);
+	layer_invert(_BLANK);
       }
       return false;
       break;
 
-    case CURSORRGHT:
+    case LTENTER:
       if (record->event.pressed) {
-        layer_on(_CURSORRGHT);
-        update_tri_layer(_CURSORRGHT, _CURSORLEFT, _NUMBERS);
+        layer_on(_MOUSEARROWS);
+        update_tri_layer(_MOUSEARROWS, _NUMPAD, _FKEYS);
       } else {
-        layer_off(_CURSORRGHT);
-        update_tri_layer(_CURSORRGHT, _CURSORLEFT, _NUMBERS);
+        layer_off(_MOUSEARROWS);
+        update_tri_layer(_MOUSEARROWS, _NUMPAD, _FKEYS);
        }
       return true;// false;
       break;
 
-    case CURSORLEFT:
+    case LTTAB:
       if (record->event.pressed) {
-        layer_on(_CURSORLEFT);
-        update_tri_layer(_CURSORRGHT, _CURSORLEFT, _NUMBERS);
+        layer_on(_NUMPAD);
+        update_tri_layer(_MOUSEARROWS, _NUMPAD, _FKEYS);
       } else {
-        layer_off(_CURSORLEFT);
-        update_tri_layer(_CURSORRGHT, _CURSORLEFT, _NUMBERS);
+        layer_off(_NUMPAD);
+        update_tri_layer(_MOUSEARROWS, _NUMPAD, _FKEYS);
       }
       return true;// 	false;
       break;
@@ -345,13 +345,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         #ifdef AUDIO_ENABLE
           PLAY_NOTE_ARRAY(tone_qwerty, false, 0);
         #endif
-        layer_off(_CURSORRGHT);
-        layer_off(_CURSORLEFT);
-        layer_off(_NUMBERS);
-        layer_off(_EXTRARIGHT);
+        layer_off(_MOUSEARROWS);
         layer_off(_NUMPAD);
-        layer_off(_PLOVER);
-        layer_off(_PLOVER2);
+        layer_off(_FKEYS);
+        layer_off(_ENTHIUM);
+        layer_off(_BLANK);
+        layer_off(_MOUSEARROWS2);
+        layer_off(_FKEYS2);
         layer_on(_QWERTY);
 
         //persistent_default_layer_set(1UL<<_QWERTY);
@@ -363,12 +363,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     case PLOVER:
       if (record->event.pressed) {
         layer_off(_QWERTY);
-        layer_off(_CURSORRGHT);
-        layer_off(_CURSORLEFT);
-        layer_off(_NUMBERS);
-        layer_off(_EXTRARIGHT);
+        layer_off(_MOUSEARROWS);
         layer_off(_NUMPAD);
-        layer_on(_PLOVER);
+        layer_off(_FKEYS);
+        layer_off(_ENTHIUM);
+        layer_off(_BLANK);
+        layer_on(_MOUSEARROWS2);
 
        if (!eeconfig_is_enabled()) {
             eeconfig_init();
@@ -386,13 +386,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
           stop_all_notes();
           PLAY_NOTE_ARRAY(tone_plover, false, 0);
         #endif
-        layer_off(_CURSORRGHT);
-        layer_off(_CURSORLEFT);
-        layer_off(_NUMBERS);
-        layer_off(_EXTRARIGHT);
+        layer_off(_MOUSEARROWS);
         layer_off(_NUMPAD);
-        layer_off(_STENO_TXBOLT);
-        layer_on(_PLOVER2);
+        layer_off(_FKEYS);
+        layer_off(_ENTHIUM);
+        layer_off(_BLANK);
+        layer_off(_NUMPAD2);
+        layer_on(_FKEYS2);
 
         if (!eeconfig_is_enabled()) {
             eeconfig_init();
@@ -409,7 +409,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
      case EXT_PLV:
       if (record->event.pressed) {
-        layer_off(_PLOVER);
+        layer_off(_MOUSEARROWS2);
         layer_on(_QWERTY);
       }
       return false;
@@ -421,14 +421,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
           stop_all_notes();
           PLAY_NOTE_ARRAY(tone_plover, false, 0);
         #endif
-        layer_off(_CURSORRGHT);
-        layer_off(_CURSORLEFT);
-        layer_off(_NUMBERS);
-        layer_off(_EXTRARIGHT);
+        layer_off(_MOUSEARROWS);
         layer_off(_NUMPAD);
-        layer_off(_PLOVER);
-        layer_off(_STENO_TXBOLT2);
-        layer_on(_STENO_TXBOLT);
+        layer_off(_FKEYS);
+        layer_off(_ENTHIUM);
+        layer_off(_BLANK);
+        layer_off(_MOUSEARROWS2);
+        layer_off(_BLANK2);
+        layer_on(_NUMPAD2);
        if (!eeconfig_is_enabled()) {
             eeconfig_init();
         }
@@ -445,14 +445,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
           stop_all_notes();
           PLAY_NOTE_ARRAY(tone_plover, false, 0);
         #endif
-        layer_off(_CURSORRGHT);
-        layer_off(_CURSORLEFT);
-        layer_off(_NUMBERS);
-        layer_off(_EXTRARIGHT);
+        layer_off(_MOUSEARROWS);
         layer_off(_NUMPAD);
-        layer_off(_PLOVER);
-        layer_off(_STENO_TXBOLT);
-        layer_on(_STENO_TXBOLT2);
+        layer_off(_FKEYS);
+        layer_off(_ENTHIUM);
+        layer_off(_BLANK);
+        layer_off(_MOUSEARROWS2);
+        layer_off(_NUMPAD2);
+        layer_on(_BLANK2);
        if (!eeconfig_is_enabled()) {
             eeconfig_init();
         }
@@ -468,8 +468,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         #ifdef AUDIO_ENABLE
           PLAY_NOTE_ARRAY(tone_plover_gb, false, 0);
         #endif
-        layer_off(_STENO_TXBOLT);
-        layer_off(_STENO_TXBOLT2);
+        layer_off(_NUMPAD2);
+        layer_off(_BLANK2);
         layer_on(_QWERTY);
       }
       return false;

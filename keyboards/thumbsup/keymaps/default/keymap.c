@@ -1,4 +1,4 @@
-/* Copyright 2022 Alexander (Sasha) Karmanov 
+/* Copyright 2022 Alexander (Sasha) Karmanov
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,26 +18,26 @@
 // Defines names for use in layer keycodes and the keymap
 enum layer_names {
     _QWERTY,
-    _CURSORLEFT,
-    _CURSORRGHT,
-    _NUMBERS,
-    _EXTRARIGHT
+    _NUMPAD,
+    _MOUSEARROWS,
+    _FKEYS,
+    _ENTHIUM
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
-/* Qwerty                                 
+/* Qwerty
  * ,-----------------------------------------+		+-----------------------------------------.
  * | Esc  |   Q  |   W  |   E  |   R  |   T  |		|   Y  |   U  |   I  |   O  |   P  |BSpc  |
  * |------+------+------+------+------+------+		+------+------+------+------+------+------|
  * | Tab  |   A  |   S  |   D  |   F  |   G  |		|   H  |   J  |   K  |   L  |   ;  |Enter |
 Hold:
-   Extra-Rt 
+   Extra-Rt
  * |------+------+------+------+------+------|		|------+------+------+------+------+------|
  * | Ctrl |   Z  |   X  |   C  |   V  |   B  |		|   N  |   M  |   ,  |   .  |   /  |RCtrl |
  * +------+------+------+------+------+------+		+------+------+------+------+------+------+
 	     .   |  GUI | Alt  |      |      |		|      |      | RAlt | Menu |   .
-	     |   +------+------+      |      |		|      |      +------+------+   |            
+	     |   +------+------+      |      |		|      |      +------+------+   |
 Hold:  	     |	               | LSft |CursLt|		|CursRt| RSft |                 |
 Single hit:  |		       |      |Space |		|Space |      |                 |
 	     |                 +------+------|		|------+------+                 |
@@ -46,9 +46,9 @@ Single hit:  |		       |      |Space |		|Space |      |                 |
  */
 [_QWERTY] = LAYOUT(
   KC_ESC,                  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,       KC_Y,       KC_U,    KC_I,    KC_O,   KC_P,    KC_BSPC,
-  LT(_EXTRARIGHT,KC_TAB),  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,       KC_H,       KC_J,    KC_K,    KC_L,   KC_SCLN, KC_PENT,
+  LT(_ENTHIUM,KC_TAB),  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,       KC_H,       KC_J,    KC_K,    KC_L,   KC_SCLN, KC_PENT,
   KC_LCTL,                 KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,       KC_N,       KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_RCTL,
-      KC_SPC,  KC_LGUI, KC_LALT, KC_LSFT, LT(_CURSORLEFT,KC_SPC), LT(_CURSORRGHT ,KC_SPC), KC_RSFT, KC_RALT, KC_APP, KC_SPC
+      KC_SPC,  KC_LGUI, KC_LALT, KC_LSFT, LT(_NUMPAD,KC_SPC), LT(_MOUSEARROWS ,KC_SPC), KC_RSFT, KC_RALT, KC_APP, KC_SPC
 ),
 
 
@@ -74,8 +74,8 @@ So in most layers they are defined as transparent keys,
 letting the keys from QWERTY layer to do the work.
 
 With that idea all the layers below leave the unmodified keys as transparent keys.
-In the same time - the layers block the keys that have no sense to be used 
-in that given layer. For instance in the cursor control layers 
+In the same time - the layers block the keys that have no sense to be used
+in that given layer. For instance in the cursor control layers
 some of the keys are not used in the layer, but they are blocked to avoid
 alpha-keys from QWERTY layer to appear.
 
@@ -139,7 +139,7 @@ without separate thumbcluster.
  */
 [_NUMBERS] = LAYOUT(
   _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC,
-  LT(_EXTRARIGHT,KC_TAB), KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______,
+  LT(_ENTHIUM,KC_TAB), KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______,
   _______, KC_F11,  KC_F12,  KC_LALT, KC_LSFT, KC_LALT, KC_RALT, KC_RSFT, KC_COMM, KC_DOT,  KC_SLSH, _______,
 	   _______, _______, _______, _______, _______, _______,  _______, _______, _______, _______
 ),
@@ -167,5 +167,5 @@ without separate thumbcluster.
 };
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-  return update_tri_layer_state(state, _CURSORLEFT, _CURSORRGHT, _NUMBERS);
+  return update_tri_layer_state(state, _NUMPAD, _MOUSEARROWS, _FKEYS);
 }
