@@ -74,8 +74,8 @@ Single hit:   |		       |      |Space ||Space |      |                 |
  KC_GRV, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, KC_DEL, \
  KC_ESC, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC, \
  KC_PGUP, LGUI_T(KC_A), LALT_T(KC_S), LSFT_T(KC_D), LCTL_T(KC_F), KC_G, KC_H, RCTL_T(KC_F), RSFT_T(KC_K), RALT_T(KC_L), RGUI_T(KC_SCLN), KC_ENT, \
- KC_PGDN, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH, KC_RCTL, \
- CW_TOGG, OSM(MOD_LALT), LTTAB, LT(2, KC_SPC), RSFT_T(KC_BSPC), RSFT_T(KC_DEL), LT(3, KC_SPC), LTENTER, OSM(MOD_RALT), RGUI_T(KC_BSLS) \
+ KC_PGDN, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH, KC_MINS, \
+ CW_TOGG, OSM(MOD_LALT), LT(3, KC_TAB), LT(2, KC_SPC), RSFT_T(KC_BSPC), RSFT_T(KC_DEL), LT(3, KC_SPC), LT(3, KC_ENT), OSM(MOD_RALT), RGUI_T(KC_BSLS) \
 ),
 
 
@@ -293,7 +293,9 @@ void keyboard_post_init_user(void) {
 //  debug_keyboard=false;
   //debug_mouse=true;
 }
-
+layer_state_t layer_state_set_user(layer_state_t state) {
+  return update_tri_layer_state(state, _MOUSEARROWS, _NUMPAD, _FKEYS);
+}
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
   switch (keycode) {
@@ -306,7 +308,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       }
       return false;
       break;
-
+/*
     case LTENTER:
       if (record->event.pressed) {
         layer_on(_MOUSEARROWS);
@@ -328,7 +330,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       }
       return true;// 	false;
       break;
-
+ */
      case QWERTY:
       if (record->event.pressed) {
         #ifdef AUDIO_ENABLE
