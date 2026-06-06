@@ -27,23 +27,21 @@ enum layer_names {
     _MOUSEARROWS2,
     _NUMPAD2,
     _FKEYS2,
-    _BLANK2
+        _BLANK2
 };
 
 // Defines the keycodes used by our macros in process_record_user
 enum custom_keycodes {
     QWERTY = SAFE_RANGE,
     NUMPAD,
-    // These three wiil work as RAISE, LOWER  and ADJUST in the original PLANCK
-    LTENTER = LT(_MOUSEARROWS,KC_SPC),
+    /* LTENTER = LT(_MOUSEARROWS,KC_SPC),
     LTTAB = LT(_NUMPAD,KC_SPC),
     NUMBERS,
     PLOVER,
     STENO_TXBOLT,
     PLOVER2,
     STENO_TXBOLT2,
-    EXT_PLV,
-    EXT_PLV2
+    EXT_PLV */
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -70,7 +68,7 @@ Single hit:   |		       |      |Space ||Space |      |                 |
                                       +------||------+
 
  */
-[_QWERTY] = LAYOUT_ortho_5x12( \
+[_QWERTY] = LAYOUT_ortho_5x12(\
  KC_GRV, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, KC_DEL, \
  KC_ESC, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC, \
  KC_PGUP, LGUI_T(KC_A), LALT_T(KC_S), LSFT_T(KC_D), LCTL_T(KC_F), KC_G, KC_H, RCTL_T(KC_F), RSFT_T(KC_K), RALT_T(KC_L), RGUI_T(KC_SCLN), KC_ENT, \
@@ -95,7 +93,7 @@ The keys which are shown solid, like this: | XXXXX | or this |  ...  |, represen
                                            +-------+         +-------+
 Such key is not doing anything in that layer nor allowing the key from the underlaying layer
 to be invoked.
-In the keymaps those keys are defined as "XXXXXXX".
+In the keymaps those keys are defined as "KC_NO".
 
 Most of the modifiers are the same in all layers.
 So in most layers they are defined as transparent keys,
@@ -116,7 +114,7 @@ without separate thumbcluster.
  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, \
  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, \
  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, \
- KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS \
+              KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS \
 ),
 
 
@@ -133,11 +131,11 @@ without separate thumbcluster.
  *               `-------------------------------------------------------'
  */
 [_MOUSEARROWS] = LAYOUT_ortho_5x12( \
-  KC_TRNS, KC_TRNS,          KC_TRNS,      KC_TRNS,      KC_TRNS,      KC_TRNS,             KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, \
-  KC_TRNS, KC_BRK,           KC_WH_D,      KC_MS_U,      KC_WH_U,      KC_DEL,              KC_PGUP,  KC_HOME, KC_UP,   KC_END,  KC_GRV,  KC_DEL, \
-  KC_ENT,  LCTL(KC_A),       KC_MS_L,      KC_MS_D,      KC_MS_R,      XXXXXXX,             KC_PGDN,  KC_LEFT, KC_DOWN, KC_RGHT, XXXXXXX, KC_TRNS, \
-  KC_TRNS, LCTL(KC_Z),       LSFT(KC_DEL), LCTL(KC_INS), LSFT(KC_INS), XXXXXXX,             KC_INS,   KC_BTN1, KC_BTN3, KC_BTN2, XXXXXXX, KC_TRNS, \
-    	    		     KC_TRNS,      KC_TRNS,      KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS           \
+ KC_GRV,  KC_TRNS, KC_TRNS,      KC_TRNS,       KC_TRNS,        KC_TRNS,         KC_TRNS,        KC_TRNS,        KC_TRNS,       KC_TRNS, KC_TRNS,       TO(0), \
+ KC_TRNS, KC_BRK,  MS_WHLD,      MS_UP,         MS_WHLU,        KC_DEL,          KC_PGUP,        KC_HOME,        KC_UP,         KC_END,  OSM(MOD_HYPR), KC_DEL, \
+ KC_TRNS, KC_PGUP, MS_LEFT,      MS_DOWN,       MS_RGHT,        LALT(KC_DEL),    KC_PGDN,        KC_LEFT,        KC_DOWN,       KC_RGHT, MS_ACL0,       MS_ACL2, \
+ KC_TRNS, KC_PGDN, LSFT(KC_DEL), KC_TRNS,       LALT(KC_INS),   KC_PSCR,         KC_INS,         MS_BTN1,        MS_BTN3,       MS_BTN2, MS_ACL1,       KC_TRNS, \
+              KC_TRNS, KC_TRNS,      LT(3, KC_TAB), LCTL_T(KC_SPC), LSFT_T(KC_BSPC), LSFT_T(KC_DEL), RCTL_T(KC_SPC), LT(2, KC_ENT), KC_TRNS, KC_TRNS \
 ),
 
 
@@ -156,8 +154,8 @@ without separate thumbcluster.
 [_NUMPAD] = LAYOUT_ortho_5x12( \
   KC_TRNS, KC_TRNS,         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS, KC_TRNS,	     KC_TRNS,      KC_TRNS,      KC_TRNS, KC_TRNS, \
   KC_TRNS, KC_BRK,          KC_HOME, KC_UP,   KC_END,  KC_PGUP,       KC_DEL,  KC_WH_U,      KC_MS_U,      KC_WH_D,      KC_GRV,  KC_DEL, \
-  KC_ENT,  LCTL(KC_A),      KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN,       XXXXXXX, KC_MS_L,      KC_MS_D,      KC_MS_R,      XXXXXXX, KC_TRNS, \
-  KC_TRNS, XXXXXXX,         KC_BTN2, KC_BTN3, KC_BTN1, KC_INS,        XXXXXXX, LCTL(KC_DEL), LCTL(KC_INS), LSFT(KC_INS), XXXXXXX, KC_TRNS, \
+  KC_ENT,  LCTL(KC_A),      KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN,       KC_NO, KC_MS_L,      KC_MS_D,      KC_MS_R,      KC_NO, KC_TRNS, \
+  KC_TRNS, KC_NO,         KC_BTN2, KC_BTN3, KC_BTN1, KC_INS,        KC_NO, LCTL(KC_DEL), LCTL(KC_INS), LSFT(KC_INS), KC_NO, KC_TRNS, \
     	    		     KC_TRNS,      KC_TRNS,      KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS           \
 
 ),
@@ -294,7 +292,9 @@ void keyboard_post_init_user(void) {
   //debug_mouse=true;
 }
 layer_state_t layer_state_set_user(layer_state_t state) {
-  return update_tri_layer_state(state, _MOUSEARROWS, _NUMPAD, _FKEYS);
+  state = update_tri_layer_state(state, _MOUSEARROWS, _NUMPAD, _FKEYS);
+  state = update_tri_layer_state(state, _MOUSEARROWS2, _NUMPAD2, _FKEYS2);
+  return state;
 }
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
@@ -351,123 +351,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       return false;
       break;
 
-    case PLOVER:
-      if (record->event.pressed) {
-        layer_off(_QWERTY);
-        layer_off(_MOUSEARROWS);
-        layer_off(_NUMPAD);
-        layer_off(_FKEYS);
-        layer_off(_ENTHIUM);
-        layer_off(_BLANK);
-        layer_on(_MOUSEARROWS2);
-
-/*        if (!eeconfig_is_enabled()) {
-            eeconfig_init();
-        }
-        keymap_config.raw = eeconfig_read_keymap();
-        keymap_config.nkro = 1;
-        eeconfig_update_keymap(keymap_config.raw);
-      }*/
-      return false;
-      break;
-
-    case PLOVER2:
-      if (record->event.pressed) {
-        #ifdef AUDIO_ENABLE
-          stop_all_notes();
-          PLAY_NOTE_ARRAY(tone_plover, false, 0);
-        #endif
-        layer_off(_MOUSEARROWS);
-        layer_off(_NUMPAD);
-        layer_off(_FKEYS);
-        layer_off(_ENTHIUM);
-        layer_off(_BLANK);
-        layer_off(_NUMPAD2);
-        layer_on(_FKEYS2);
-
-/*         if (!eeconfig_is_enabled()) {
-            eeconfig_init();
-        }
-        keymap_config.raw = eeconfig_read_keymap();
-        keymap_config.nkro = 1;
-        eeconfig_update_keymap(keymap_config.raw);
- */
-      }
-      return false;
-      break;
-
-
-
-     case EXT_PLV:
-      if (record->event.pressed) {
-        layer_off(_MOUSEARROWS2);
-        layer_on(_QWERTY);
-      }
-      return false;
-      break;
-
-    case STENO_TXBOLT:
-      if (record->event.pressed) {
-        #ifdef AUDIO_ENABLE
-          stop_all_notes();
-          PLAY_NOTE_ARRAY(tone_plover, false, 0);
-        #endif
-        layer_off(_MOUSEARROWS);
-        layer_off(_NUMPAD);
-        layer_off(_FKEYS);
-        layer_off(_ENTHIUM);
-        layer_off(_BLANK);
-        layer_off(_MOUSEARROWS2);
-        layer_off(_BLANK2);
-        layer_on(_NUMPAD2);
-/*        if (!eeconfig_is_enabled()) {
-            eeconfig_init();
-        }
-        keymap_config.raw = eeconfig_read_keymap();
-        keymap_config.nkro = 1;
-        eeconfig_update_keymap(keymap_config.raw); */
-      }
-      return false;
-      break;
-
-    case STENO_TXBOLT2:
-      if (record->event.pressed) {
-        #ifdef AUDIO_ENABLE
-          stop_all_notes();
-          PLAY_NOTE_ARRAY(tone_plover, false, 0);
-        #endif
-        layer_off(_MOUSEARROWS);
-        layer_off(_NUMPAD);
-        layer_off(_FKEYS);
-        layer_off(_ENTHIUM);
-        layer_off(_BLANK);
-        layer_off(_MOUSEARROWS2);
-        layer_off(_NUMPAD2);
-        layer_on(_BLANK2);
-/*        if (!eeconfig_is_enabled()) {
-            eeconfig_init();
-        }
-        keymap_config.raw = eeconfig_read_keymap();
-        keymap_config.nkro = 1;
-        eeconfig_update_keymap(keymap_config.raw); */
-      }
-      return false;
-      break;
-
-     case EXT_PLV2:
-      if (record->event.pressed) {
-        #ifdef AUDIO_ENABLE
-          PLAY_NOTE_ARRAY(tone_plover_gb, false, 0);
-        #endif
-        layer_off(_NUMPAD2);
-        layer_off(_BLANK2);
-        layer_on(_QWERTY);
-      }
-      return false;
-      break;
-
  }
   return true;
-}
-    return true;
 }
