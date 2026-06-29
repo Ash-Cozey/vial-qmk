@@ -23,7 +23,7 @@
  **    SPI Driver
  *========================**/
 
-#if !defined(SPI_DRIVER)
+/* #if !defined(SPI_DRIVER)
 #    define SPI_DRIVER SPID0
 #endif
 
@@ -38,7 +38,7 @@
 #if !defined(SPI_MOSI_PIN)
 #    define SPI_MOSI_PIN GP19
 #endif
-
+ */
 /**======================
  **      SERIAL Driver
  *========================**/
