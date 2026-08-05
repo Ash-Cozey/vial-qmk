@@ -28,13 +28,13 @@ uint16_t scroll_cpi = 2000;
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [0] = LAYOUT(KC_GRAVE, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, KC_CAPS, \
+    [0] = LAYOUT(QK_BOOT, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, QK_BOOT, \
                  KC_ESC, KC_Z, KC_Y, KC_U, KC_O, KC_SEMICOLON, KC_Q, KC_L, KC_D, KC_P, KC_X, KC_PGUP, \
                  KC_QUOTE, MT(MOD_LGUI, KC_C), MT(MOD_LALT, KC_I), MT(MOD_LSFT, KC_E), MT(MOD_LCTL, KC_A), KC_COMMA, KC_K, MT(MOD_RCTL, KC_H), MT(MOD_RSFT, KC_T), MT(MOD_RALT, KC_N), MT(MOD_RGUI, KC_S), KC_V, \
                  CW_TOGG, KC_W, KC_MINUS, KC_EQUAL, KC_DOT, KC_SLASH, KC_J, KC_M, KC_G, KC_B, KC_F, KC_PGDN, \
                  KC_LEFT_BRACKET, KC_LEFT_CURLY_BRACE, KC_LEFT_PAREN, KC_BACKSLASH, \
-                 LT(2,KC_SPACE), LT(1,KC_TAB), KC_SPACE, KC_SPACE, LT(2,KC_ENTER), LT(1,KC_R), \
-                 KC_BSPC, KC_DEL),
+                 LT(2,KC_TAB), LT(1,KC_SPACE), LT(2,KC_R), LT(1,KC_ENTER), \
+                 KC_SPACE, KC_BSPC, KC_DEL, KC_SPACE),
 };
 
 /* led_config_t led_config = { {

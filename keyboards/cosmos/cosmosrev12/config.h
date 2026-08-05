@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include "keyboards/cosmos/cosmosrev10/vik/config.vik.pre.h"
+#include "keyboards/cosmos/cosmosrev12/vik/config.vik.pre.h"
 
 #define EE_HANDS
 
@@ -34,7 +34,7 @@
 #define POINTING_DEVICE_CS_PIN GP13
 //#define CHORDAL_HOLD
 //#define FLOW_TAP_TERM 100
-// #define ROTATIONAL_TRANSFORM_ANGLE 0 // Optional: Rotates the trackball
+#define ROTATIONAL_TRANSFORM_ANGLE 90 // Optional: Rotates the trackball
 #define POINTING_DEVICE_INVERT_X // Optional: Inverts trackball X
 #define PMW33XX_CPI 800
 
@@ -45,4 +45,4 @@
 
 #define USB_POLLING_INTERVAL_MS 1
 
-#include "keyboards/cosmos/cosmosrev10/vik/config.vik.post.h"
+#include "keyboards/cosmos/cosmosrev12/vik/config.vik.post.h"
